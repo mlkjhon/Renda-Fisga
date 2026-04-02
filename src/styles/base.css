@@ -1,0 +1,202 @@
+/* ============================================================
+   base.css — Reset + Estilos Globais
+   Fundação do sistema de design financeiro
+   ============================================================ */
+
+/* ── Reset Moderno ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  /* Scrollbar customizada */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-teal) rgba(255, 255, 255, 0.05);
+}
+
+/* Scrollbar WebKit */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-teal-dark);
+  border-radius: var(--radius-full);
+  transition: background var(--duration-base) var(--ease-default);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-teal);
+}
+
+/* ── Body ── */
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-normal);
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+  background: var(--gradient-bg);
+  background-color: var(--color-bg-deep);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color var(--duration-slow) var(--ease-default),
+              color var(--duration-slow) var(--ease-default);
+}
+
+/* ── Seleção de texto ── */
+::selection {
+  background: rgba(0, 212, 170, 0.30);
+  color: var(--color-text-primary);
+}
+
+::-moz-selection {
+  background: rgba(0, 212, 170, 0.30);
+  color: var(--color-text-primary);
+}
+
+/* ── Focus acessível ── */
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Remove outline padrão quando não é focus via teclado */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Tipografia Base ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: var(--leading-tight);
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: var(--text-3xl); font-weight: var(--weight-extra); }
+h2 { font-size: var(--text-2xl); font-weight: var(--weight-bold);  }
+h3 { font-size: var(--text-xl);  font-weight: var(--weight-semi);  }
+h4 { font-size: var(--text-lg);  font-weight: var(--weight-semi);  }
+h5 { font-size: var(--text-md);  font-weight: var(--weight-medium);}
+h6 { font-size: var(--text-base);font-weight: var(--weight-medium);}
+
+p {
+  color: var(--color-text-secondary);
+  line-height: var(--leading-normal);
+}
+
+strong {
+  font-weight: var(--weight-semi);
+  color: var(--color-text-primary);
+}
+
+/* ── Links ── */
+a {
+  color: var(--color-teal);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-default);
+}
+
+a:hover {
+  color: var(--color-teal-light);
+}
+
+/* ── Listas ── */
+ul, ol {
+  list-style: none;
+}
+
+/* ── Imagens ── */
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── Formulários base ── */
+input,
+textarea,
+select,
+button {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+}
+
+/* ── Divisor ── */
+hr {
+  border: none;
+  border-top: 1px solid var(--color-border-subtle);
+  margin: var(--space-6) 0;
+}
+
+/* ── Layout Principal ── */
+.conteudo-principal {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+  animation: fadeInUp var(--duration-slow) var(--ease-out) both;
+}
+
+/* ── Container genérico ── */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+/* ── Utilitários ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-teal   { color: var(--color-teal); }
+.text-gold   { color: var(--color-gold); }
+.text-muted  { color: var(--color-text-muted); }
+.text-success{ color: var(--color-success); }
+.text-error  { color: var(--color-error); }
+
+.fw-bold     { font-weight: var(--weight-bold); }
+.fw-semi     { font-weight: var(--weight-semi); }
+
+/* ── Responsividade Global ── */
+@media (max-width: 768px) {
+  html { font-size: 15px; }
+
+  .conteudo-principal {
+    padding: var(--space-5) var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  html { font-size: 14px; }
+
+  .conteudo-principal {
+    padding: var(--space-4) var(--space-3);
+  }
+}

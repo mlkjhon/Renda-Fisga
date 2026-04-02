@@ -1,0 +1,26 @@
+/* ============================================================
+   Navbar.css — Estilos da barra de navegação
+   Usa design tokens de variables.css via App.css
+   Os estilos principais estão em styles/components.css
+   Este arquivo adiciona apenas overrides específicos do projeto
+   ============================================================ */
+
+/* Todos os estilos base da navbar estão em components.css.
+   Adicione aqui apenas customizações específicas do projeto. */
+
+/* Exemplo de customização de logo com gradiente de texto */
+.navbar-logo {
+  background: linear-gradient(135deg, var(--color-text-primary) 0%, var(--color-teal-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Ajuste: remove o pseudo-element ::before de ícone do logo
+   quando os estilos de components.css já cobrem o resto */
+.navbar-logo::before {
+  -webkit-text-fill-color: var(--color-teal);
+  background: none;
+  background-clip: unset;
+  -webkit-background-clip: unset;
+}

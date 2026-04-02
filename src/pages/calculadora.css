@@ -1,0 +1,51 @@
+/* ============================================================
+   calculadora.css — Estilos específicos da página Calculadora
+   Os tokens e componentes base estão em styles/components.css
+   ============================================================ */
+
+/*
+ * NOTA: Os estilos de .calculadora-layout, .formulario-card,
+ * .campo-grupo, inputs, selects, .resultados-titulo etc.
+ * estão todos definidos em src/styles/components.css.
+ *
+ * Este arquivo contém apenas refinamentos específicos da página.
+ */
+
+/* Animação de entrada staggered nos cards de resultado */
+.calculadora-resultados .card-resultado:nth-child(1) { animation-delay: 0ms;   }
+.calculadora-resultados .card-resultado:nth-child(2) { animation-delay: 100ms; }
+.calculadora-resultados .card-resultado:nth-child(3) { animation-delay: 200ms; }
+
+/* Destaque do título da seção de resultados */
+.resultados-titulo {
+  position: relative;
+  display: inline-block;
+}
+
+.resultados-titulo::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--gradient-teal);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-slow) var(--ease-spring);
+}
+
+/* Indicadores de taxa DI na calculadora */
+.taxa-indicador {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-teal);
+  font-weight: var(--weight-medium);
+}
+
+.taxa-indicador::before {
+  content: '📊';
+  font-size: 0.9em;
+}

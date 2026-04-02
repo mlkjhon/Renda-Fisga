@@ -1,0 +1,58 @@
+/* ============================================================
+   CardResultado.css — Estilos do card de resultado
+   Os tokens e componentes base estão em styles/components.css
+   ============================================================ */
+
+/*
+ * NOTA: Os estilos principais de .card-resultado, .card-cabecalho,
+ * .card-corpo, .metrica-valor, .barra-preenchimento, etc.
+ * foram completamente migrados para src/styles/components.css.
+ *
+ * Este arquivo contém apenas refinamentos e overrides dos
+ * gradientes por cor (amber, blue, green) específicos deste card.
+ */
+
+/* Cores específicas do card — mantidas aqui para clareza */
+.card-metrica.azul {
+  background: rgba(79, 163, 255, 0.08);
+  border-color: rgba(79, 163, 255, 0.20);
+}
+
+.card-metrica.verde {
+  background: rgba(34, 214, 107, 0.08);
+  border-color: rgba(34, 214, 107, 0.20);
+}
+
+/* Valor total em azul */
+.card-metrica.azul .metrica-valor {
+  color: #7DC4FF;
+}
+
+/* Valor rendimento em verde */
+.card-metrica.verde .metrica-valor {
+  color: var(--color-success);
+}
+
+/* Caption de rentabilidade */
+.barra-topo span:last-child {
+  font-weight: var(--weight-semi);
+  font-family: var(--font-heading);
+}
+
+/* Linha de detalhe strong override */
+.detalhe-linha strong {
+  color: var(--color-text-primary);
+  font-weight: var(--weight-semi);
+}
+
+/* Cor do badge IR específica */
+.badge-ir {
+  background: rgba(255, 90, 90, 0.15);
+  color: var(--color-error);
+  border: 1px solid rgba(255, 90, 90, 0.25);
+}
+
+/* Título das deduções */
+.deducoes-titulo {
+  color: rgba(255, 110, 110, 0.9);
+}
